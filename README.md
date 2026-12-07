@@ -45,6 +45,19 @@ and [source hashes](verification/module-sha256.txt) identify the checked source.
 Both audited theorems report exactly
 `propext`, `Classical.choice`, and `Quot.sound`.
 
+## Single-file proof
+
+[`standalone/MO510489.lean`](standalone/MO510489.lean) includes the proof and all
+its local dependencies. Only the pinned Mathlib imports remain. Lean 4.33.1
+compiled the full file and reported the same three axioms for both final
+theorems. See [its audit and SHA-256](verification/single-file.json).
+
+After fetching the Mathlib cache, check it with:
+
+```sh
+lake env lean -j4 standalone/MO510489.lean
+```
+
 ## Dependencies and attribution
 
 The vendored modules in `Schoenflies/` come from

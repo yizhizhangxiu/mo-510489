@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "lean": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_exit_code": 0,
+  "source": "standalone/MO510489.lean",
+  "sha256": "e516482213e8f1c30d1b72b3973eef04f5312b5c6986bd14789d4bc5a1e7167a",
+  "bytes": 6084787,
+  "source_lines": 118955,
+  "bytes_without_comments_and_empty_lines": 4632424,
+  "root_statement": "OMA.S_mo_510489.CrosscutDecomposition",
+  "axioms": {
+    "Mo510489.crosscutDecomposition₁₁": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.S_mo_510489.main": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
