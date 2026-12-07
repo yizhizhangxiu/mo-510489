@@ -1,0 +1,70 @@
+diff --git a/Schoenflies/Endgame.lean b/Schoenflies/Endgame.lean
+index 211a08e..1f34912 100644
+--- a/Schoenflies/Endgame.lean
++++ b/Schoenflies/Endgame.lean
+@@ -115,18 +115,18 @@ theorem exists_isHomeoOn_of_homeomorph {S T : Set Plane} (e : ↥S ≃ₜ ↥T)
+     ⟨?_, ?_, ?_, ?_, ?_, ?_⟩, fun z hz => dif_pos hz⟩
+   · exact fun z hz => by simp only [dif_pos hz]; exact (e ⟨z, hz⟩).2
+   · exact fun w hw => by simp only [dif_pos hw]; exact (e.symm ⟨w, hw⟩).2
+-  · rw [continuousOn_iff_continuous_restrict]
+-    have heq : (S.restrict fun z => if hz : z ∈ S then (e ⟨z, hz⟩ : Plane) else z) =
++  · rw [continuousOn_iff_continuous_domRestrict]
++    have heq : (S.domRestrict fun z => if hz : z ∈ S then (e ⟨z, hz⟩ : Plane) else z) =
+         fun z : ↥S => (e z : Plane) := by
+       funext z
+-      simp only [Set.restrict_apply, dif_pos z.2]
++      simp only [Set.domRestrict_apply, dif_pos z.2]
+     rw [heq]
+     exact continuous_subtype_val.comp e.continuous
+-  · rw [continuousOn_iff_continuous_restrict]
+-    have heq : (T.restrict fun w => if hw : w ∈ T then (e.symm ⟨w, hw⟩ : Plane) else w) =
++  · rw [continuousOn_iff_continuous_domRestrict]
++    have heq : (T.domRestrict fun w => if hw : w ∈ T then (e.symm ⟨w, hw⟩ : Plane) else w) =
+         fun w : ↥T => (e.symm w : Plane) := by
+       funext w
+-      simp only [Set.restrict_apply, dif_pos w.2]
++      simp only [Set.domRestrict_apply, dif_pos w.2]
+     rw [heq]
+     exact continuous_subtype_val.comp e.symm.continuous
+   · intro z hz
+diff --git a/Schoenflies/InitialPair.lean b/Schoenflies/InitialPair.lean
+index a5ff17b..701c38a 100644
+--- a/Schoenflies/InitialPair.lean
++++ b/Schoenflies/InitialPair.lean
+@@ -154,16 +154,16 @@ theorem exists_isSetHomeoOn_modelCurve {C : Set Plane} (hC : IsJordanCurve C) :
+   obtain ⟨h⟩ := hC.homeomorph_modelCurve
+   refine ⟨fun p => if hp : p ∈ C then (h ⟨p, hp⟩ : Plane) else 0,
+     fun q => if hq : q ∈ modelCurve then (h.symm ⟨q, hq⟩ : Plane) else 0, ?_, ?_, ?_, ?_, ?_, ?_⟩
+-  · rw [continuousOn_iff_continuous_restrict]
+-    have : (C.restrict fun p => if hp : p ∈ C then (h ⟨p, hp⟩ : Plane) else 0) =
++  · rw [continuousOn_iff_continuous_domRestrict]
++    have : (C.domRestrict fun p => if hp : p ∈ C then (h ⟨p, hp⟩ : Plane) else 0) =
+         fun p : ↥C => (h p : Plane) := by
+-      funext p; simp [Set.restrict, p.2]
++      funext p; simp [Set.domRestrict, p.2]
+     rw [this]
+     exact continuous_subtype_val.comp h.continuous
+-  · rw [continuousOn_iff_continuous_restrict]
+-    have : (modelCurve.restrict fun q => if hq : q ∈ modelCurve then (h.symm ⟨q, hq⟩ : Plane)
++  · rw [continuousOn_iff_continuous_domRestrict]
++    have : (modelCurve.domRestrict fun q => if hq : q ∈ modelCurve then (h.symm ⟨q, hq⟩ : Plane)
+         else 0) = fun q : ↥modelCurve => (h.symm q : Plane) := by
+-      funext q; simp [Set.restrict, q.2]
++      funext q; simp [Set.domRestrict, q.2]
+     rw [this]
+     exact continuous_subtype_val.comp h.symm.continuous
+   · intro p hp; simp only [dif_pos hp]; exact (h ⟨p, hp⟩).2
+diff --git a/Schoenflies/Subarc.lean b/Schoenflies/Subarc.lean
+index 56ca247..91a9df2 100644
+--- a/Schoenflies/Subarc.lean
++++ b/Schoenflies/Subarc.lean
+@@ -78,7 +78,8 @@ read through the identification of a real segment with an unordered closed inter
+ theorem image_reparam_I : reparam a b '' I = uIcc a b := by
+   have h : (fun θ : ℝ => a + θ • (b - a)) '' Icc (0 : ℝ) 1 = uIcc a b := by
+     rw [← segment_eq_image' ℝ a b, segment_eq_uIcc]
+-  simpa [reparam, smul_eq_mul] using h
++  change (fun θ : ℝ => a + θ * (b - a)) '' Icc 0 1 = uIcc a b
++  simpa only [smul_eq_mul] using h
+ 
+ theorem mapsTo_reparam : MapsTo (reparam a b) I (uIcc a b) :=
+   mapsTo_iff_image_subset.mpr image_reparam_I.subset

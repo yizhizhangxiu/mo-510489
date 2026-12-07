@@ -1,0 +1,2 @@
+# Preserve the exact bytes of the audited Lean sources across checkouts.
+*.lean -text

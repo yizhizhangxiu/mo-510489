@@ -1,0 +1,18 @@
+import Mo510489.BishopFinalAssembly
+
+#print axioms Mo510489.rootExplicit_power₁₁
+#print axioms Mo510489.rootExplicit_norm₁₁
+#print axioms Mo510489.rootExplicit_sphere₁₁
+#print axioms Mo510489.rootExplicit_disk_preimage₁₁
+#print axioms Mo510489.rootExplicit_injOn₁₁
+#print axioms Mo510489.rootLens_vertical_mem₁₁
+#print axioms Mo510489.rootReference_outer_bridge₁₁
+#print axioms Mo510489.rootPhysical_outer_bridge₁₁
+#print axioms Mo510489.RegularMedialStoppingTree.rootBranch_protected₁₁
+#print axioms Mo510489.RegularMedialStoppingTree.rootBranch_sides_disjoint₁₁
+#print axioms Mo510489.RegularMedialStoppingTree.rootBranch_cover₁₁
+#print axioms Mo510489.RegularMedialStoppingTree.rootBranch_shell_subset_remainder₁₁
+#print axioms Mo510489.RegularMedialStoppingTree.rootBranch_remainder_covered₁₁
+#print axioms Mo510489.RegularMedialStoppingTree.nonlens_remainder_crescent₁₁
+#print axioms Mo510489.polygon_disk_models₁₁
+#print axioms Mo510489.crosscutDecomposition₁₁
